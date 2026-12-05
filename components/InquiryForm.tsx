@@ -3,6 +3,7 @@
 import { useRef, useState } from "react";
 import type { FormEvent } from "react";
 import { CONTACT_EMAIL, PROJECT_TYPES } from "@/lib/contact";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 const copy = {
   en: { name: "Your name", email: "Email address", project: "What do you need?", message: "Tell me about your business and project", placeholder: "Your business, your current website if you have one, the pages you need, and your ideal launch date. At least 10 characters.", options: ["A new website", "A redesign of my current website", "SEO help", "Managed hosting", "Something else"], send: "Send inquiry", sending: "Sending…", success: "Your inquiry has been sent. I’ll reply to the email address you provided.", error: "Your inquiry could not be confirmed. Your message is still here. Please email contact@polidori.dev directly.", note: "Your details are used to respond to and follow up on your inquiry.", privacy: "Privacy policy", another: "Send another inquiry" },
@@ -34,6 +35,8 @@ export default function InquiryForm({ language = "en" }: { language?: "en" | "fr
       if (!response.ok || result.ok !== true) throw new Error("Inquiry not confirmed");
       form.reset();
       setStatus("sent");
+      // No form contents are sent to Meta; no-op without marketing consent.
+      trackMetaEvent("Lead");
     } catch {
       setStatus("error");
     } finally {
