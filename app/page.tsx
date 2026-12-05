@@ -1,5 +1,5 @@
-import CreatorHome from "@/components/CreatorHome";
+import HomePage from "@/components/HomePage";
 
-export default function HomePage() {
-  return <CreatorHome />;
+export default function Home() {
+  return <HomePage />;
 }

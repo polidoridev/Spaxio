@@ -983,7 +983,7 @@ h1, h2, h3 {
 }
 
 /* ══════════════════════════════════════════════
-   COOKIE CONSENT — Law 25 banner
+   COOKIE CONSENT, Law 25 banner
    ══════════════════════════════════════════════ */
 .cc-overlay {
   position: fixed;
@@ -2035,7 +2035,7 @@ h1, h2, h3 {
 }
 
 /* ============================================================
-   Portfolio / selected work — inverted band that stands out
+   Portfolio / selected work, inverted band that stands out
    ============================================================ */
 .mk-work {
   position: relative;
@@ -2101,7 +2101,7 @@ h1, h2, h3 {
     background 0.5s ease, border-color 0.5s ease;
 }
 
-/* scroll-driven entrance — progressive enhancement, content stays visible without it */
+/* scroll-driven entrance, progressive enhancement, content stays visible without it */
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
     .mk-work-card {
@@ -2363,7 +2363,7 @@ h1, h2, h3 {
 }
 
 /* ============================================================
-   COURSE SITE  (cs-)  — Resend-inspired: black canvas, editorial
+   COURSE SITE  (cs-) , Resend-inspired: black canvas, editorial
    serif headlines, hairline borders, white CTA, atmospheric glows.
    ============================================================ */
 

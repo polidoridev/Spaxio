@@ -11,7 +11,7 @@ function load(file, overrides = {}, env = {}) {
   return module.exports;
 }
 const contact = load('lib/contact.ts');
-const valid = { name: 'Inquiry test', email: 'visitor@example.com', projectType: 'Monthly retainer', message: 'A cinematic product concept for our next launch.' };
+const valid = { name: 'Inquiry test', email: 'visitor@example.com', projectType: 'New website', message: 'A five page website for our renovation company.' };
 const smtp = { SMTP_HOST: 'smtp.example.com', SMTP_PORT: '465', SMTP_USER: 'sender@example.com', SMTP_PASS: 'test-only-secret' };
 function handler({ env = smtp, delivery = { accepted: ['contact@polidori.dev'] }, error } = {}) {
   const sent = [];
@@ -29,7 +29,7 @@ test('sends only to the owner and makes the visitor replyable', async () => {
   assert.equal(response.status, 200); assert.equal(h.sent.length, 1);
   assert.equal(h.sent[0].to, 'contact@polidori.dev'); assert.equal(h.sent[0].from.address, smtp.SMTP_USER);
   assert.equal(h.sent[0].replyTo.address, valid.email); assert.equal(h.sent[0].replyTo.name, valid.name);
-  assert.match(h.sent[0].subject, /AI content inquiry/); assert.ok(h.sent[0].text.includes(valid.message)); assert.equal(h.closed(), true);
+  assert.match(h.sent[0].subject, /website inquiry/); assert.ok(h.sent[0].text.includes(valid.message)); assert.equal(h.closed(), true);
 });
 test('rejects malformed, missing, oversized, or unsafe input before mail', async () => {
   const h = handler();

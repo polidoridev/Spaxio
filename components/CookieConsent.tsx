@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { loadMetaPixel } from "@/lib/metaPixel";
 
 type Lang = "fr" | "en";
 
@@ -21,7 +22,7 @@ const text = {
     analytics: "Analytiques",
     analyticsDesc: "Nous aident a comprendre comment vous utilisez le site (ex. Google Analytics).",
     marketing: "Marketing",
-    marketingDesc: "Permettent de vous presenter des publicites pertinentes.",
+    marketingDesc: "Activent le pixel Meta, qui permet a Meta (Facebook, Instagram) de mesurer nos publicites et de vous presenter des publicites pertinentes.",
     essential: "Essentiels",
     essentialDesc: "Necessaires au fonctionnement du site. Toujours actifs.",
     privacy: "Politique de confidentialite",
@@ -37,7 +38,7 @@ const text = {
     analytics: "Analytics",
     analyticsDesc: "Help us understand how you use the site (e.g. Google Analytics).",
     marketing: "Marketing",
-    marketingDesc: "Allow us to show you relevant advertisements.",
+    marketingDesc: "Enable the Meta Pixel, which lets Meta (Facebook, Instagram) measure our ads and show you relevant advertisements.",
     essential: "Essential",
     essentialDesc: "Required for the site to function. Always active.",
     privacy: "Privacy Policy",
@@ -71,6 +72,9 @@ export default function CookieConsent() {
     const existing = getConsent();
     if (!existing) {
       setVisible(true);
+    } else {
+      // Returning visitor: re-enable whatever they already agreed to.
+      applyConsent(existing);
     }
     // Detect language from <html> lang attribute
     const htmlLang = document.documentElement.lang;
@@ -83,10 +87,7 @@ export default function CookieConsent() {
     setManaging(false);
     // Dispatch event so analytics scripts can listen
     window.dispatchEvent(new CustomEvent("cookie-consent-update", { detail: consent }));
-    // If analytics accepted, load GA now
-    if (consent.analytics) {
-      loadGA();
-    }
+    applyConsent(consent);
   }, []);
 
   const acceptAll = () => save({ analytics: true, marketing: true });
@@ -125,7 +126,7 @@ export default function CookieConsent() {
             <h2 className="cc-title">{t.manage}</h2>
 
             <div className="cc-pref-list">
-              {/* Essential — always on */}
+              {/* Essential, always on */}
               <div className="cc-pref-item">
                 <div className="cc-pref-header">
                   <span className="cc-pref-name">{t.essential}</span>
@@ -182,7 +183,13 @@ export default function CookieConsent() {
   );
 }
 
-/* ── GA loader — only called after consent ── */
+/* Loads optional scripts only for the categories the visitor accepted */
+function applyConsent(consent: ConsentState) {
+  if (consent.analytics) loadGA();
+  if (consent.marketing) loadMetaPixel();
+}
+
+/* GA loader, only called after consent */
 function loadGA() {
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
   if (!GA_ID) return;
