@@ -1,11 +1,8 @@
-import type { Metadata } from "next";
-import CreatorServices from "@/components/CreatorServices";
+import ServicesPage from "@/components/ServicesPage";
+import { buildSeoMetadata, seoServicePages } from "@/lib/seoServiceContent";
 
-export const metadata: Metadata = {
-  title: "Now Creating AI Content",
-  description: "Polidori Dev has shifted from web services to AI content creation, cinematic visuals, and brand films.",
-  alternates: { canonical: "https://polidori.dev/services" },
-  robots: { index: false, follow: true },
-};
+export const metadata = buildSeoMetadata("website-hosting");
 
-export default function PreviousServicePage() { return <CreatorServices previousService="website hosting" />; }
+export default function WebsiteHostingPage() {
+  return <ServicesPage service={seoServicePages["website-hosting"]} />;
+}

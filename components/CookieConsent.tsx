@@ -125,7 +125,7 @@ export default function CookieConsent() {
             <h2 className="cc-title">{t.manage}</h2>
 
             <div className="cc-pref-list">
-              {/* Essential — always on */}
+              {/* Essential, always on */}
               <div className="cc-pref-item">
                 <div className="cc-pref-header">
                   <span className="cc-pref-name">{t.essential}</span>
@@ -182,7 +182,7 @@ export default function CookieConsent() {
   );
 }
 
-/* ── GA loader — only called after consent ── */
+/* GA loader, only called after consent */
 function loadGA() {
   const GA_ID = process.env.NEXT_PUBLIC_GA_ID;
   if (!GA_ID) return;

@@ -1,10 +1,23 @@
 import type { Metadata } from "next";
-import type { SeoServicePageContent } from "@/components/SeoServicePage";
 
 const SITE_URL = "https://polidori.dev";
 const SITE_NAME = "Polidori Dev";
 
-type SeoPage = SeoServicePageContent & {
+export type SeoServicePageContent = {
+  slug: string;
+  eyebrow: string;
+  title: string;
+  lead: string;
+  primaryKeyword: string;
+  secondaryKeywords: string[];
+  serviceName: string;
+  serviceDescription: string;
+  sections: Array<{ title: string; body: string }>;
+  deliverables: string[];
+  faq: Array<{ question: string; answer: string }>;
+};
+
+export type SeoPage = SeoServicePageContent & {
   metaTitle: string;
   metaDescription: string;
 };

@@ -10,11 +10,11 @@ const mono = Geist_Mono({ subsets: ["latin"], preload: false, variable: "--font-
 
 const SITE_URL = "https://polidori.dev";
 const SITE_NAME = "Polidori Dev";
-const SITE_TAGLINE = "AI Content Marketing for Companies";
+const SITE_TAGLINE = "Custom Website Design and Development";
 const SITE_DESCRIPTION =
-  "AI content marketing for companies by Stefano Polidori. AI advertising creative, social content, and brand films on custom monthly retainers.";
+  "Custom website design and development for businesses by Stefano Polidori. Fast, mobile-friendly websites with SEO, analytics, hosting, and launch support.";
 const SITE_DESCRIPTION_SHORT =
-  "AI advertising, social content, and brand films for your company. Work directly with Stefano Polidori on a custom monthly retainer.";
+  "Custom websites for businesses, designed and built by Stefano Polidori. Fast, mobile-friendly, and set up to be found on Google.";
 const PHONE = "+1-514-516-0515";
 
 export const metadata: Metadata = {
@@ -24,11 +24,11 @@ export const metadata: Metadata = {
     template: `%s | ${SITE_NAME}`
   },
   description: SITE_DESCRIPTION,
-  keywords: ["AI content marketing", "AI advertising", "Monthly content retainers", "AI video production", "Brand films", "Stefano Polidori", "Polidori Dev"],
+  keywords: ["Website design", "Website development", "Web developer", "Small business websites", "SEO", "Website hosting", "Next.js developer", "Stefano Polidori", "Polidori Dev"],
   authors: [{ name: "Stefano Polidori", url: SITE_URL }],
   creator: "Stefano Polidori",
   publisher: SITE_NAME,
-  category: "Content marketing",
+  category: "Web development",
   applicationName: SITE_NAME,
   alternates: {
     canonical: SITE_URL
@@ -46,7 +46,7 @@ export const metadata: Metadata = {
         url: "/films/og-cover.jpg",
         width: 1200,
         height: 630,
-        alt: `${SITE_NAME} - AI content marketing`
+        alt: `${SITE_NAME} - Custom website design and development`
       }
     ]
   },
@@ -110,12 +110,12 @@ const jsonLd = {
     },
     {
       "@type": "Person",
-      "@id": `${SITE_URL}#creator`,
+      "@id": `${SITE_URL}#founder`,
       name: "Stefano Polidori",
       url: SITE_URL,
-      jobTitle: "AI Content Marketing Specialist",
+      jobTitle: "Web Developer",
       sameAs: ["https://www.instagram.com/polidori.dev/"],
-      knowsAbout: ["AI content marketing", "Advertising creative", "AI video production"]
+      knowsAbout: ["Website design", "Website development", "Next.js", "React", "TypeScript", "Technical SEO"]
     }
   ]
 };

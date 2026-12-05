@@ -1,5 +1,5 @@
 export const CONTACT_EMAIL = "contact@polidori.dev";
-export const PROJECT_TYPES = ["Monthly retainer", "AI advertising", "Brand film", "Other"] as const;
+export const PROJECT_TYPES = ["New website", "Website redesign", "SEO", "Hosting", "Other"] as const;
 export type Inquiry = { name: string; email: string; projectType: string; message: string };
 
 export function validateInquiry(value: unknown): Inquiry | null {
@@ -18,5 +18,5 @@ export function validateInquiry(value: unknown): Inquiry | null {
 }
 
 export function inquiryText(inquiry: Inquiry): string {
-  return ["New AI content inquiry from polidori.dev", "", `Name: ${inquiry.name}`, `Email: ${inquiry.email}`, `Project: ${inquiry.projectType}`, "", inquiry.message].join("\n");
+  return ["New website inquiry from polidori.dev", "", `Name: ${inquiry.name}`, `Email: ${inquiry.email}`, `Project: ${inquiry.projectType}`, "", inquiry.message].join("\n");
 }

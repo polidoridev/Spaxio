@@ -55,7 +55,7 @@ export async function POST(req: Request) {
       from: { name: "Polidori Dev inquiries", address: SMTP_USER },
       to: CONTACT_EMAIL,
       replyTo: { name: inquiry.name, address: inquiry.email },
-      subject: "New AI content inquiry | Polidori Dev",
+      subject: "New website inquiry | Polidori Dev",
       text: inquiryText(inquiry),
     });
     if (!delivery.accepted?.some((address: string | { address: string }) => (typeof address === "string" ? address : address.address).toLowerCase() === CONTACT_EMAIL)) {
