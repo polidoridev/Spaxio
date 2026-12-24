@@ -82,7 +82,7 @@ export const seoServicePages: Record<string, SeoPage> = {
       {
         question: "How much does a professional website cost?",
         answer:
-          "$1000 CAD for the whole thing. That includes the first call, a custom design, three rounds of revisions, SEO setup, and help getting it live."
+          "Contact me for prices and you get a clear quote before we start. Every build includes the first call, a custom design, three rounds of revisions, SEO setup, and help getting it live."
       }
     ]
   },
@@ -203,7 +203,7 @@ export const seoServicePages: Record<string, SeoPage> = {
       {
         question: "What SEO is included in the website package?",
         answer:
-          "The $1000 CAD build covers the basics: metadata, page structure, structured data, sitemap coverage, responsive development, and launch checks."
+          "Every build covers the basics: metadata, page structure, structured data, sitemap coverage, responsive development, and launch checks."
       },
       {
         question: "Do you offer ongoing SEO support?",
@@ -262,7 +262,7 @@ export const seoServicePages: Record<string, SeoPage> = {
       {
         question: "How much is managed website hosting?",
         answer:
-          "$150 CAD a month. That covers hosting, maintenance checks, SEO work, analytics reports, SSL, backups, uptime checks, and priority support."
+          "Contact me for prices. Hosting covers hosting, maintenance checks, SEO work, analytics reports, SSL, backups, uptime checks, and priority support."
       },
       {
         question: "Is hosting required with the website build?",

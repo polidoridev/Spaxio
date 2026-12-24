@@ -12,7 +12,7 @@ import "./creator.css";
 const INSTAGRAM = "https://www.instagram.com/polidori.dev/";
 const copy = {
   en: {
-    work: "Work", pricing: "Pricing", story: "About", contact: "Start a project", eyebrow: "Custom websites for businesses",
+    work: "Work", story: "About", contact: "Start a project", eyebrow: "Custom websites for businesses",
     headline: "Your business. A website that works.", lead: "Custom websites designed and built by Stefano Polidori. Fast, mobile-friendly, and set up to be found on Google.", explore: "See my work",
     selected: "Selected work.", selectedBody: "A few of the websites I have designed and built for businesses.", visit: "Visit site", empty: "New projects are being added here. Ask me for examples in the meantime.",
     aboutTitle: "A developer who builds it with you.", aboutBody: "I’m Stefano Polidori. I design and build custom websites for businesses that want to look credible online, explain what they do clearly, and turn visitors into inquiries. You work directly with me, from the first call to launch day.", aboutSecond: "No page builders or bloated templates. Every site is written by hand, so it loads fast, works on every screen, and is easy to grow later.",
@@ -20,7 +20,7 @@ const copy = {
     cta: "Let’s build your website.", ctaBody: "Tell me about your business and what you need. I’ll reply with next steps and a clear quote.", footer: "Custom websites for businesses.", privacy: "Privacy", theme: "Change color theme", nav: "Main navigation", skip: "Skip to work",
   },
   fr: {
-    work: "Réalisations", pricing: "Tarifs", story: "À propos", contact: "Démarrer un projet", eyebrow: "Sites web sur mesure pour entreprises",
+    work: "Réalisations", story: "À propos", contact: "Démarrer un projet", eyebrow: "Sites web sur mesure pour entreprises",
     headline: "Votre entreprise. Un site qui travaille pour vous.", lead: "Des sites web sur mesure conçus et développés par Stefano Polidori. Rapides, adaptés au mobile et prêts à être trouvés sur Google.", explore: "Voir mes réalisations",
     selected: "Réalisations choisies.", selectedBody: "Quelques sites que j’ai conçus et développés pour des entreprises.", visit: "Visiter le site", empty: "De nouveaux projets seront ajoutés ici. Demandez-moi des exemples en attendant.",
     aboutTitle: "Un développeur qui construit avec vous.", aboutBody: "Je suis Stefano Polidori. Je conçois et développe des sites sur mesure pour les entreprises qui veulent inspirer confiance, expliquer clairement leurs services et transformer les visites en demandes. Vous travaillez directement avec moi, du premier appel à la mise en ligne.", aboutSecond: "Pas de constructeur de pages ni de modèle alourdi. Chaque site est codé à la main pour être rapide, fonctionner sur tous les écrans et évoluer facilement.",
@@ -42,7 +42,7 @@ export default function HomePage() {
       <header className="cr-header">
         <a href="#top" className="cr-brand" aria-label="Polidori Dev"><Image src="/logo.png" alt="" width={32} height={32} /><span>Polidori Dev</span></a>
         <nav aria-label={t.nav}>
-          <a href="#work">{t.work}</a><a className="aim-nav-extra" href="#pricing">{t.pricing}</a><a href="#about">{t.story}</a><a className="cr-nav-contact" href="#contact">{t.contact} <span aria-hidden="true">↗</span></a>
+          <a href="#work">{t.work}</a><a href="#about">{t.story}</a><a className="cr-nav-contact" href="#contact">{t.contact} <span aria-hidden="true">↗</span></a>
           <button onClick={() => { const next = lang === "en" ? "fr" : "en"; setLang(next); document.documentElement.lang = next; }} aria-label={lang === "en" ? "FR - Passer en français" : "EN - Switch to English"}>{lang === "en" ? "FR" : "EN"}</button>
           <button className="cr-theme" aria-label={t.theme} onClick={() => setTheme((theme ?? (matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light")) === "dark" ? "light" : "dark")}>◐</button>
         </nav>
