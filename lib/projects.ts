@@ -62,4 +62,24 @@ export const projects: Project[] = [
     },
     image: "/work/rentwithlena.jpg",
   },
+  {
+    name: "Sfilare",
+    url: "https://sfilare.vercel.app",
+    category: { en: "Concept · Fashion", fr: "Concept · Mode" },
+    description: {
+      en: "A concept site for an invented fashion house whose clothes are each made from one thread. A red thread winds into a finished coat as you scroll, leading to the full collection.",
+      fr: "Un site concept pour une maison de mode fictive dont chaque vêtement est fait d’un seul fil. Un fil rouge se transforme en manteau au défilement, puis mène à la collection complète.",
+    },
+    image: "/work/sfilare.jpg",
+  },
+  {
+    name: "Polidori Luxury",
+    url: "https://polidori-luxury.vercel.app",
+    category: { en: "Concept · Luxury lifestyle", fr: "Concept · Art de vivre de luxe" },
+    description: {
+      en: "A concept site for the luxury market. Scrolling moves the camera through one continuous shot, from a gold watch to supercars, a seaside house, and a yacht.",
+      fr: "Un site concept pour le marché du luxe. Le défilement déplace la caméra dans un seul plan continu, d’une montre en or à des voitures d’exception, une maison en bord de mer et un yacht.",
+    },
+    image: "/work/polidori-luxury.jpg",
+  },
 ];
